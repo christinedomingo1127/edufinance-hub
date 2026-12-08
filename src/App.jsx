@@ -807,6 +807,93 @@ export default function App() {
   </p>
 </section>
 
+<section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
+  <span className="pill">Official Budget Data</span>
+  <h3>UP System Budget Allocation for FY 2026</h3>
+
+  <p>
+    The FY 2026 General Appropriations Act provides the UP System
+    with ₱29.47 billion in new appropriations. The allocation
+    supports university instruction, research, extension services,
+    hospital operations, and other institutional activities.
+  </p>
+
+  <div style={{overflowX: 'auto'}}>
+    <table>
+      <thead>
+        <tr>
+          <th>Program</th>
+          <th>FY 2026 Allocation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Higher Education</td><td>₱11.70 billion</td></tr>
+        <tr><td>Hospital Services</td><td>₱8.10 billion</td></tr>
+        <tr><td>Advanced Education</td><td>₱2.13 billion</td></tr>
+        <tr><td>Research</td><td>₱1.76 billion</td></tr>
+        <tr><td>Technical Advisory and Extension</td><td>₱427.73 million</td></tr>
+        <tr><td>General Administration and Support</td><td>₱2.95 billion</td></tr>
+        <tr><td>Support to Operations</td><td>₱583.64 million</td></tr>
+        <tr><td>Locally Funded Projects</td><td>₱1.83 billion</td></tr>
+        <tr><th>Total</th><th>₱29.47 billion</th></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    The Higher Education Program includes ₱2.37 billion for
+    Free Higher Education. This allocation is already included
+    in the Higher Education total and should not be counted twice.
+  </p>
+
+  <h3>Budget Comparison: FY 2025 and FY 2026</h3>
+  <p>
+    The UP System's new appropriations increased from approximately
+    ₱22.70 billion in FY 2025 to ₱29.47 billion in FY 2026.
+    This represents an increase of approximately 29.9%.
+  </p>
+
+  <h3>Financial Interpretation</h3>
+  <p>
+    The budget distribution shows that UP supports several
+    responsibilities beyond undergraduate instruction. It also
+    finances advanced education, research, public hospital services,
+    and community extension activities.
+  </p>
+  <p>
+    The substantial hospital allocation reflects the UP System's
+    role in public health services, particularly through the
+    Philippine General Hospital. Research funding also supports
+    the university's contribution to knowledge development and
+    innovation.
+  </p>
+  <p>
+    The increase in approved appropriations indicates a larger
+    authorized budget for FY 2026. However, it does not automatically
+    mean that all funds were released, obligated, or spent. Actual
+    financial performance must still be evaluated using DBM
+    expenditure reports and Commission on Audit findings.
+  </p>
+
+  <p>
+    <strong>Official sources:</strong>
+  </p>
+  <ul>
+    <li>
+      <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2026/VolumeIA/SUCS/A.pdf"
+        target="_blank" rel="noreferrer">
+        DBM – FY 2026 General Appropriations Act, UP System
+      </a>
+    </li>
+    <li>
+      <a href="https://www.dbm.gov.ph/wp-content/uploads/GAA/GAA2025/VolumeIB/SNA.pdf"
+        target="_blank" rel="noreferrer">
+        DBM – FY 2025 General Appropriations Act
+      </a>
+    </li>
+  </ul>
+</section>
+
               <section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
                 <span className="pill">References</span>
                 <h3>Sources and Documentation</h3>
