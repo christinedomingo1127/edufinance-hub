@@ -151,23 +151,12 @@ const authenticate = async (e) => {
     notify(err.message);
   } finally {
     setBusy(false);
-  }
-};
+  }   
     e.preventDefault(); if(!configured){notify('Connect Supabase first using the setup guide.');return;}
     setBusy(true);
     try{
       if(authMode==='signup'){
-        const {data,error}=await supabase.auth.signUp({email:e.target.email.value,password:e.target.password.value,options:{data:{full_name:name,role}}});
-        if(error) throw error;
-        if(data.session){await supabase.from('profiles').upsert({id:data.user.id,full_name:name,role});}
-        else notify('Check your email to confirm your account, then sign in.');
-      }else{
-        const {error}=await supabase.auth.signInWithPassword({email:e.target.email.value,password:e.target.password.value});if(error)throw error;
-      }
-      setAuthOpen(false);
-    }catch(err){notify(err.message)}
-    finally{setBusy(false)}
-  };
+};
   const publish=async(e)=>{
     e.preventDefault();if(!session){setAuthOpen(true);notify('Sign in to publish a discussion.');return;}
     setBusy(true);
