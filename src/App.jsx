@@ -427,13 +427,14 @@ export default function App() {
   };
 
   const nav = [
-    ['Dashboard', LayoutDashboard],
-    ['Discussions', MessageSquare],
-    ['Articles', BookOpen],
-    ['Future Trends', TrendingUp],
-    ['Resources', Library],
-    ['About Us', Info]
-  ];
+  ['Dashboard', LayoutDashboard],
+  ['Discussions', MessageSquare],
+  ['Articles', BookOpen],
+  ['Case Studies', Library],
+  ['Future Trends', TrendingUp],
+  ['Resources', Library],
+  ['About Us', Info]
+];
 
   const Dashboard = () => (
     <>
