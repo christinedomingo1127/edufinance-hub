@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase, configured } from './supabase';
 import {
@@ -563,7 +562,21 @@ export default function App() {
         </aside>
 
         <main className="content">
-          {page === 'Dashboard' && <Dashboard/>}
+          
+{page === 'Dashboard' && (
+  <Dashboard
+    posts={posts}
+    comments={comments}
+    commentDrafts={commentDrafts}
+    setCommentDrafts={setCommentDrafts}
+    like={like}
+    addComment={addComment}
+    guestMode={guestMode}
+    session={session}
+    setPage={setPage}
+    setPostOpen={setPostOpen}
+  />
+)}
 
           {page === 'Discussions' && (
             <>
