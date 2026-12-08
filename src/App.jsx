@@ -396,7 +396,13 @@ export default function App() {
           ))}
         </div>
 
-        <form className="comment-form" onSubmit={e => addComment(e, p.id)}>
+        <form
+  className="comment-form"
+  onSubmit={(e) => {
+    e.preventDefault();
+    addComment(e, p.id);
+  }}
+>
           <input
             value={commentDrafts[p.id] || ''}
             onChange={e => setCommentDrafts(v => ({ ...v, [p.id]: e.target.value }))}
