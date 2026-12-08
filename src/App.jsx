@@ -26,8 +26,14 @@ export default function App() {
   useEffect(() => {
     if (!configured) return;
     supabase.auth.getSession().then(({data})=>setSession(data.session));
-    const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,s)=>setSession(s));
-    return () => subscription.unsubscribe();
+const {data:{subscription}} = supabase.auth.onAuthStateChange((event,s)=>{
+  setSession(s);
+
+  if (event === 'PASSWORD_RECOVERY') {
+    setAuthMode('update');
+    setAuthOpen(true);
+  }
+});    return () => subscription.unsubscribe();
   },[]);
   useEffect(() => {
     if (!session || !configured) { setProfile(null); return; }
@@ -74,7 +80,79 @@ export default function App() {
 }, [posts]);
   const filtered=useMemo(()=>posts.filter(p=>(filter==='All'||p.category===filter)&&(`${p.title} ${p.body} ${p.profiles?.full_name||''}`).toLowerCase().includes(search.toLowerCase())),[posts,filter,search]);
   const signOut=async()=>{await supabase.auth.signOut();setPage('Dashboard');notify('Signed out.');};
-  const authenticate=async(e)=>{
+
+const authenticate = async (e) => {
+  e.preventDefault();
+
+  if (!configured) {
+    notify('Connect Supabase first using the setup guide.');
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const email = e.target.email?.value;
+    const password = e.target.password?.value;
+
+    if (authMode === 'forgot') {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
+
+      if (error) throw error;
+
+      setAuthOpen(false);
+      setAuthMode('signin');
+      notify('Password recovery email sent. Check your inbox.');
+      return;
+    }
+
+    if (authMode === 'update') {
+      const { error } = await supabase.auth.updateUser({ password });
+
+      if (error) throw error;
+
+      setAuthOpen(false);
+      setAuthMode('signin');
+      notify('Your password has been updated. You can sign in.');
+      return;
+    }
+
+    if (authMode === 'signup') {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name, role } }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        await supabase.from('profiles').upsert({
+          id: data.user.id,
+          full_name: name,
+          role
+        });
+      } else {
+        notify('Check your email to confirm your account, then sign in.');
+      }
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+    }
+
+    setAuthOpen(false);
+  } catch (err) {
+    notify(err.message);
+  } finally {
+    setBusy(false);
+  }
+};
     e.preventDefault(); if(!configured){notify('Connect Supabase first using the setup guide.');return;}
     setBusy(true);
     try{
@@ -141,7 +219,32 @@ export default function App() {
     </main></div>
     <footer>© 2026 EduFinance Hub · Educational Finance Discussion Community</footer>
     {notice&&<div className="toast">{notice}</div>}
-    {authOpen&&<div className="overlay" onMouseDown={e=>e.target===e.currentTarget&&setAuthOpen(false)}><form className="modal" onSubmit={authenticate}><button type="button" className="close" onClick={()=>setAuthOpen(false)}><X/></button><h2>{authMode==='signin'?'Welcome back':'Join EduFinance Hub'}</h2><p className="modal-sub">Connect with the educational finance community.</p>{authMode==='signup'&&<><label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label><label>Your role<select value={role} onChange={e=>setRole(e.target.value)}>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select></label></>}<label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label><label>Password<input name="password" type="password" minLength="6" required placeholder="At least 6 characters"/></label><button className="btn primary full" disabled={busy}>{busy?<LoaderCircle className="spin"/>:authMode==='signin'?'Sign in':'Create account'}</button><p className="switch-auth">{authMode==='signin'?"Don't have an account?":"Already registered?"} <button type="button" onClick={()=>setAuthMode(authMode==='signin'?'signup':'signin')}>{authMode==='signin'?'Create account':'Sign in'}</button></p></form></div>}
+    {authOpen&&<div className="overlay" onMouseDown={e=>e.target===e.currentTarget&&setAuthOpen(false)}><form className="modal" onSubmit={authenticate}><button type="button" className="close" onClick={()=>setAuthOpen(false)}><X/></button><h2>
+  {authMode === 'signin' ? 'Welcome back' :
+   authMode === 'signup' ? 'Join EduFinance Hub' :
+   authMode === 'forgot' ? 'Reset your password' :
+   'Create a new password'}
+</h2><p className="modal-sub">Connect with the educational finance community.</p>{authMode==='signup'&&<><label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label><label>Your role<select value={role} onChange={e=>setRole(e.target.value)}>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select></label></>}<label>Email address<input name="email" type="email" required placeholder="you@example.com"/></label>{authMode !== 'forgot' && (
+  <label>
+    {authMode === 'update' ? 'New password' : 'Password'}
+    <input
+      name="password"
+      type="password"
+      minLength="6"
+      required
+      placeholder="At least 6 characters"
+    />
+  </label>
+)}{authMode === 'signin' && (
+  <p className="switch-auth">
+    <button type="button" onClick={() => setAuthMode('forgot')}>
+      Forgot Password?
+    </button>
+  </p>
+)}<button className="btn primary full" disabled={busy}>{busy?<LoaderCircle className="spin"/>:authMode === 'signin' ? 'Sign in' :
+authMode === 'signup' ? 'Create account' :
+authMode === 'forgot' ? 'Send recovery email' :
+'Update password'}</button><p className="switch-auth">{authMode==='signin'?"Don't have an account?":"Already registered?"} <button type="button" onClick={()=>setAuthMode(authMode==='signin'?'signup':'signin')}>{authMode==='signin'?'Create account':'Sign in'}</button></p></form></div>}
     {postOpen&&<div className="overlay" onMouseDown={e=>e.target===e.currentTarget&&setPostOpen(false)}><form className="modal" onSubmit={publish}><button type="button" className="close" onClick={()=>setPostOpen(false)}><X/></button><h2>Create a discussion</h2><p className="modal-sub">Share a question, insight, or opinion.</p><label>Post title<input required maxLength="120" value={title} onChange={e=>setTitle(e.target.value)} placeholder="What would you like to discuss?"/></label><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.slice(1).map(c=><option key={c}>{c}</option>)}</select></label><label>Your discussion<textarea required maxLength="3000" rows="5" value={body} onChange={e=>setBody(e.target.value)} placeholder="Share your thoughts..."/></label><button className="btn primary full" disabled={busy}>{busy?'Publishing...':'Publish post'}</button></form></div>}
     {article&&<div className="overlay" onMouseDown={e=>e.target===e.currentTarget&&setArticle(null)}><div className="modal"><button className="close" onClick={()=>setArticle(null)}><X/></button><h2>{article[0]}</h2><p className="article-detail">{article[1]}</p><button className="btn primary" onClick={()=>setArticle(null)}>Close article</button></div></div>}
     {!configured&&<div className="setup-warning"><b>Setup required:</b> Connect your Supabase project to enable accounts and shared posts. Follow the README included with this project.</div>}
