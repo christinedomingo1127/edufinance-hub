@@ -15,38 +15,58 @@ const starterArticles = [
   ['Technology and the Future of Education Finance','FINANCIAL TRENDS','Digital tools may improve payment processing, budgeting, and financial reporting. Accessibility, privacy, and security remain important considerations.']
 ];
 
-export default function App() {
-  const [session, setSession] = useState(null);
-  const [profile, setProfile] = useState(null);
-  const [posts, setPosts] = useState([]);
-  const [page, setPage] = useState('Dashboard');
-  const [filter, setFilter] = useState('All');
-  const [search, setSearch] = useState('');
+function PostCard({
+  p, comments, commentDrafts, setCommentDrafts,
+  like, addComment, guestMode, session
+}) {
+  const author = p.guest_name || p.profiles?.full_name || 'Community member';
 
-  const [authOpen, setAuthOpen] = useState(false);
-  const [postOpen, setPostOpen] = useState(false);
-  const [guestOpen, setGuestOpen] = useState(false);
-  const [guestMode, setGuestMode] = useState(false);
-  const [guestName, setGuestName] = useState('');
+  return (
+    <article className="post">
+      <div className="post-author">
+        <div className="avatar">{author.slice(0, 1).toUpperCase()}</div>
+        <div>
+          <b>{author}</b>
+          <small>{p.category} · {new Date(p.created_at).toLocaleDateString()}</small>
+        </div>
+        <span className="pill">{p.category}</span>
+      </div>
 
-  const [authMode, setAuthMode] = useState('signin');
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState('');
+      <h3>{p.title}</h3>
+      <p className="post-body">{p.body}</p>
 
-  const [title, setTitle] = useState('');
-  const [body, setBody] = useState('');
-  const [category, setCategory] = useState('Students');
-  const [commentDrafts, setCommentDrafts] = useState({});
-  const [comments, setComments] = useState({});
-  const [mobileNav, setMobileNav] = useState(false);
-  const [article, setArticle] = useState(null);
-  const [name, setName] = useState('');
-  const [role, setRole] = useState('Students');
+      <div className="post-actions">
+        <button type="button" onClick={() => like(p.id)}>
+          <Heart size={16}/> Like
+        </button>
+        <span><MessageCircle size={16}/> {(comments[p.id] || []).length} comments</span>
+      </div>
 
-  const notify = (msg) => {
-    setNotice(msg);
-    window.setTimeout(() => setNotice(''), 4000);
-  };
+      <div className="comment-list">
+        {(comments[p.id] || []).map(c => (
+          <div className="comment" key={c.id}>
+            <b>{c.guest_name || c.profiles?.full_name || 'Member'}:</b> {c.body}
+          </div>
+        ))}
+      </div>
+
+      <form className="comment-form" onSubmit={e => addComment(e, p.id)}>
+        <input
+          value={commentDrafts[p.id] || ''}
+          onChange={e => setCommentDrafts(v => ({
+            ...v,
+            [p.id]: e.target.value
+          }))}
+          placeholder={guestMode || session ? 'Write a comment...' : 'Choose guest mode or sign in to comment'}
+          maxLength="500"
+        />
+        <button type="submit" aria-label="Send comment">
+          <Send size={16}/>
+        </button>
+      </form>
+    </article>
+  );
+}
 
   useEffect(() => {
     if (!configured) return;
@@ -438,7 +458,19 @@ export default function App() {
         <button className="text-btn" onClick={() => setPage('Discussions')}>View all →</button>
       </div>
 
-      {posts.slice(0, 3).map(p => <PostCard p={p} key={p.id}/>)}
+    {posts.slice(0, 3).map(p => (
+  <PostCard
+    key={p.id}
+    p={p}
+    comments={comments}
+    commentDrafts={commentDrafts}
+    setCommentDrafts={setCommentDrafts}
+    like={like}
+    addComment={addComment}
+    guestMode={guestMode}
+    session={session}
+  />
+))}
       {posts.length === 0 && <Empty text="No discussions yet. Be the first to start a conversation."/>}
 
       <div className="community-grid">
@@ -530,7 +562,19 @@ export default function App() {
                   <button className={filter === c ? 'active' : ''} key={c} onClick={() => setFilter(c)}>{c}</button>
                 ))}
               </div>
-              {filtered.map(p => <PostCard p={p} key={p.id}/>)}
+              {filtered.map(p => (
+  <PostCard
+    key={p.id}
+    p={p}
+    comments={comments}
+    commentDrafts={commentDrafts}
+    setCommentDrafts={setCommentDrafts}
+    like={like}
+    addComment={addComment}
+    guestMode={guestMode}
+    session={session}
+  />
+))}
               {filtered.length === 0 && <Empty text="No discussions found. Try another search or create a post."/>}
             </>
           )}
