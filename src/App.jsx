@@ -81,6 +81,7 @@ const {data:{subscription}} = supabase.auth.onAuthStateChange((event,s)=>{
   const filtered=useMemo(()=>posts.filter(p=>(filter==='All'||p.category===filter)&&(`${p.title} ${p.body} ${p.profiles?.full_name||''}`).toLowerCase().includes(search.toLowerCase())),[posts,filter,search]);
   const signOut=async()=>{await supabase.auth.signOut();setPage('Dashboard');notify('Signed out.');};
 
+
 const authenticate = async (e) => {
   e.preventDefault();
 
@@ -115,7 +116,7 @@ const authenticate = async (e) => {
 
       setAuthOpen(false);
       setAuthMode('signin');
-      notify('Your password has been updated. You can sign in.');
+      notify('Your password has been updated.');
       return;
     }
 
@@ -151,11 +152,7 @@ const authenticate = async (e) => {
     notify(err.message);
   } finally {
     setBusy(false);
-  }   
-    e.preventDefault(); if(!configured){notify('Connect Supabase first using the setup guide.');return;}
-    setBusy(true);
-    try{
-      if(authMode==='signup'){
+  }
 };
   const publish=async(e)=>{
     e.preventDefault();if(!session){setAuthOpen(true);notify('Sign in to publish a discussion.');return;}
