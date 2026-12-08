@@ -670,11 +670,12 @@ export default function App() {
                     <span className="pill">Budget Analysis</span>
                     <h3>FY 2024 Government Budget</h3>
                     <p>
-                      The DBM FY 2024 expenditure program listed approximately
-                      ₱21.29 billion in new general appropriations and
-                      ₱1.30 billion in automatic appropriations for UP.
-                      These figures show the important role of government
-                      funding in sustaining a large public university.
+                       According to the DBM FY 2024 final budget report, the UP System
+                       received ₱30.44 billion in total allotments. It recorded ₱26.59
+                       billion in obligations and ₱19.48 billion in disbursements.
+                       These figures show the difference between funds made available,
+                       funds committed to expenses, and actual payments.
+                    
                     </p>
                   </div>
                 </article>
@@ -748,6 +749,63 @@ export default function App() {
                   to maintain quality education.
                 </p>
               </section>
+
+<section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
+  <span className="pill">Financial Analysis</span>
+  <h3>UP System FY 2024 Budget Implementation</h3>
+  <p>
+    The Department of Budget and Management's final FY 2024 report
+    provides the following figures. Amounts are rounded to two
+    decimal places.
+  </p>
+
+  <div style={{overflowX: 'auto'}}>
+    <table>
+      <thead>
+        <tr>
+          <th>Budget Measure</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Total allotments</td><td>₱30.44 billion</td></tr>
+        <tr><td>Total obligations</td><td>₱26.59 billion</td></tr>
+        <tr><td>Unobligated allotments</td><td>₱3.86 billion</td></tr>
+        <tr><td>Disbursements</td><td>₱19.48 billion</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>What the Figures Tell Us</h3>
+  <p>
+    The 87.3% obligation rate indicates that most of the allotments
+    were committed to expenses. However, the 73.3% disbursement rate
+    over obligations shows that not all committed funds had been
+    paid by the end of the reporting period.
+  </p>
+  <p>
+    This difference highlights the importance of timely procurement,
+    project implementation, payment processing, and financial
+    monitoring. A university must not only receive funding but also
+    convert available resources into actual educational services.
+  </p>
+  <p>
+    <strong>Critical insight:</strong> A high obligation rate alone
+    does not prove that a university has achieved good educational
+    outcomes. Financial performance should also be assessed through
+    improvements in facilities, research, student support, and
+    quality of education.
+  </p>
+  <p>
+    <a
+      href="https://www.dbm.gov.ph/wp-content/uploads/e-Fund_Releases/SAOB2024/4thQuarter/Final/08.%20SUCs.pdf"
+      target="_blank"
+      rel="noreferrer"
+    >
+      View the official DBM FY 2024 final report
+    </a>
+  </p>
+</section>
 
               <section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
                 <span className="pill">References</span>
