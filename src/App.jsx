@@ -624,6 +624,160 @@ export default function App() {
             </>
           )}
 
+          {page === 'Case Studies' && (
+            <>
+              <div className="page-heading">
+                <div>
+                  <h1>Case Study: University of the Philippines</h1>
+                  <p>An analysis of public funding, student access, and financial management in Philippine higher education.</p>
+                </div>
+              </div>
+
+              <div className="article-grid">
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Institutional Background</span>
+                    <h3>University of the Philippines System</h3>
+                    <p>
+                      The University of the Philippines (UP) is the country's
+                      national university and a public higher education
+                      institution. Its financing is closely connected to
+                      government support, public education policies, and its
+                      responsibility to provide quality and accessible
+                      higher education.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Funding Sources</span>
+                    <h3>How UP is Funded</h3>
+                    <p>
+                      UP receives funding through national government
+                      appropriations included in the General Appropriations
+                      Act. Public funding supports personnel services,
+                      maintenance and operating expenses, and capital
+                      projects. The university also publishes financial
+                      statements and budget documents that help explain its
+                      financial resources and expenditures.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Budget Analysis</span>
+                    <h3>FY 2024 Government Budget</h3>
+                    <p>
+                      The DBM FY 2024 expenditure program listed approximately
+                      ₱21.29 billion in new general appropriations and
+                      ₱1.30 billion in automatic appropriations for UP.
+                      These figures show the important role of government
+                      funding in sustaining a large public university.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Student Access</span>
+                    <h3>Free Higher Education</h3>
+                    <p>
+                      Republic Act No. 10931 provides free tuition and other
+                      school fee benefits for eligible students in state
+                      universities and colleges. This policy helps reduce
+                      financial barriers and makes higher education more
+                      accessible, while requiring public funding to support
+                      its implementation.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Critical Analysis</span>
+                    <h3>Financial Challenges</h3>
+                    <p>
+                      Dependence on government appropriations makes long-term
+                      planning sensitive to national budget priorities.
+                      Universities must also balance personnel costs,
+                      facilities, research, technology, and student services.
+                      Budget approval alone does not guarantee that funds
+                      are released and spent on time.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="article-card">
+                  <div className="article-content">
+                    <span className="pill">Recommendations</span>
+                    <h3>Improving Financial Sustainability</h3>
+                    <p>
+                      UP can strengthen financial sustainability through
+                      transparent budget reporting, careful expenditure
+                      monitoring, stronger research partnerships, and
+                      responsible use of available resources. Protecting
+                      student assistance and essential academic services
+                      should remain a priority.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
+                <span className="pill">Educational Finance Concepts</span>
+                <h3>Connection to Educational Finance</h3>
+                <p>
+                  <strong>Equity:</strong> Public funding and free tuition
+                  policies help students from different economic backgrounds
+                  access higher education.
+                </p>
+                <p>
+                  <strong>Efficiency:</strong> Budget monitoring helps ensure
+                  that available funds are used for their intended purposes.
+                </p>
+                <p>
+                  <strong>Public accountability:</strong> Published budgets
+                  and audited financial reports allow the public to examine
+                  how university resources are managed.
+                </p>
+                <p>
+                  <strong>Financial sustainability:</strong> Universities
+                  need reliable funding and responsible long-term planning
+                  to maintain quality education.
+                </p>
+              </section>
+
+              <section className="article-card" style={{marginTop: '24px', padding: '24px'}}>
+                <span className="pill">References</span>
+                <h3>Sources and Documentation</h3>
+                <ul>
+                  <li>
+                    <a href="https://www.dbm.gov.ph/wp-content/uploads/NEP2024/SUCS/SUCS.pdf" target="_blank" rel="noreferrer">
+                      Department of Budget and Management. FY 2024 Expenditure Program.
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://up.edu.ph/budget-and-finances/" target="_blank" rel="noreferrer">
+                      University of the Philippines. Budget and Finances.
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.dbm.gov.ph/wp-content/uploads/e-Fund_Releases/SAOB2024/4thQuarter/Updated-as-of-April-29-2025/08_SUCs.pdf" target="_blank" rel="noreferrer">
+                      Department of Budget and Management. FY 2024 Statement of Appropriations, Allotments, Obligations, Disbursements and Balances.
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.officialgazette.gov.ph/2017/08/03/republic-act-no-10931/" target="_blank" rel="noreferrer">
+                      Republic Act No. 10931. Universal Access to Quality Tertiary Education Act.
+                    </a>
+                  </li>
+                </ul>
+              </section>
+            </>
+          )}
+
           {page === 'Future Trends' && (
             <>
               <div className="page-heading">
