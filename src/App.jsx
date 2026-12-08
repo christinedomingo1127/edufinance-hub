@@ -563,20 +563,7 @@ export default function App() {
 
         <main className="content">
           
-{page === 'Dashboard' && (
-  <Dashboard
-    posts={posts}
-    comments={comments}
-    commentDrafts={commentDrafts}
-    setCommentDrafts={setCommentDrafts}
-    like={like}
-    addComment={addComment}
-    guestMode={guestMode}
-    session={session}
-    setPage={setPage}
-    setPostOpen={setPostOpen}
-  />
-)}
+{page === 'Dashboard' && Dashboard()}
 
           {page === 'Discussions' && (
             <>
