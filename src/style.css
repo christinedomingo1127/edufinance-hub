@@ -848,3 +848,117 @@ footer {
     background: var(--white);
   }
 }
+
+/* PREMIUM EDUFINANCE DASHBOARD BANNER */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #193653;
+  border-radius: 18px;
+  padding: 46px 42px;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(25, 54, 83, 0.12);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -75px;
+  bottom: -150px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255,255,255,0.025),
+    0 0 0 75px rgba(255,255,255,0.02);
+}
+
+.hero .eyebrow {
+  display: inline-block;
+  color: #d2dce7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: clamp(29px, 4vw, 39px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  font-weight: 800;
+  max-width: 650px;
+  margin: 0 0 15px;
+}
+
+.hero p {
+  color: #e0e7ef;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 590px;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+
+.hero-actions .btn {
+  padding: 13px 20px;
+  min-height: 46px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero-actions .btn.light {
+  background: #ffffff;
+  color: #193653;
+}
+
+.hero-actions .btn.outline {
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,0.55);
+  background: transparent;
+}
+
+.hero-actions .btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 29px 23px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
