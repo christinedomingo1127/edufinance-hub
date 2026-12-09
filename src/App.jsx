@@ -1153,6 +1153,99 @@ export default function App() {
             </>
           )}
 
+          {page === 'About Us' && (
+            <>
+              <section className="hero">
+                <span className="eyebrow">ABOUT OUR PLATFORM</span>
+                <h1>Knowledge connects us.</h1>
+                <p>
+                  EduFinance Hub brings students, educators, and finance
+                  professionals together to exchange ideas and explore
+                  solutions for a more accessible and sustainable
+                  education system.
+                </p>
+              </section>
+
+              <div className="resource-card">
+                <h2>Who We Are</h2>
+                <p>
+                  EduFinance Hub is an online educational finance community
+                  created to support ongoing discussions about educational
+                  funding, financial literacy, institutional budgeting,
+                  scholarships, and future trends in education finance.
+                  Members can share articles, insights, experiences,
+                  and opinions through a common learning platform.
+                </p>
+
+                <h2>Our Mission</h2>
+                <p>
+                  To provide an accessible online space where students,
+                  educators, and finance professionals can share knowledge,
+                  discuss educational financial challenges, and promote
+                  informed decisions about education funding and resource
+                  management.
+                </p>
+
+                <h2>Our Vision</h2>
+                <p>
+                  A knowledgeable and collaborative community that
+                  contributes to equitable access to quality education
+                  and responsible, transparent, and sustainable
+                  educational financing.
+                </p>
+
+                <h2>Our Objectives</h2>
+                <ul>
+                  <li>Encourage meaningful discussions about educational finance.</li>
+                  <li>Promote financial literacy and responsible money management.</li>
+                  <li>Share reliable articles, research, and educational resources.</li>
+                  <li>Explore scholarships, grants, and government funding programs.</li>
+                  <li>Analyze institutional financing strategies and challenges.</li>
+                  <li>Discuss innovations and future trends in educational finance.</li>
+                </ul>
+
+                <h2>Our Community</h2>
+
+                <h3>Students</h3>
+                <p>
+                  Share personal experiences, discuss educational expenses,
+                  and learn about scholarships and financial assistance.
+                </p>
+
+                <h3>Educators</h3>
+                <p>
+                  Exchange academic knowledge, discuss institutional funding,
+                  and share strategies for improving educational access
+                  and quality.
+                </p>
+
+                <h3>Finance Professionals</h3>
+                <p>
+                  Contribute expertise in budgeting, financial planning,
+                  resource allocation, and sustainable funding strategies.
+                </p>
+
+                <h2>What Our Platform Offers</h2>
+                <ul>
+                  <li>Community discussions and interactive comments</li>
+                  <li>Educational finance articles</li>
+                  <li>Institutional case studies and financial analysis</li>
+                  <li>Philippine educational finance laws and policies</li>
+                  <li>Scholarship and financial literacy resources</li>
+                  <li>Future trends in educational finance</li>
+                </ul>
+
+                <h2>Our Commitment</h2>
+                <p>
+                  We encourage respectful participation, responsible
+                  information-sharing, and the use of credible sources.
+                  EduFinance Hub is intended for educational and
+                  informational purposes.
+                </p>
+              </div>
+            </>
+          )}
+
           {page === 'My Profile' && (
             <>
               <div className="page-heading">
