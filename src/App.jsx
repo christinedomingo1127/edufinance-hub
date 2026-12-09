@@ -482,6 +482,7 @@ export default function App() {
           commentDrafts={commentDrafts}
           setCommentDrafts={setCommentDrafts}
           like={like}
+          likedPosts={likedPosts}
           addComment={addComment}
           guestMode={guestMode}
           session={session}
@@ -607,6 +608,7 @@ export default function App() {
                   commentDrafts={commentDrafts}
                   setCommentDrafts={setCommentDrafts}
                   like={like}
+                  likedPosts={likedPosts}
                   addComment={addComment}
                   guestMode={guestMode}
                   session={session}
@@ -1293,6 +1295,7 @@ export default function App() {
                   commentDrafts={commentDrafts}
                   setCommentDrafts={setCommentDrafts}
                   like={like}
+                  likedPosts={likedPosts}
                   addComment={addComment}
                   guestMode={guestMode}
                   session={session}
