@@ -382,21 +382,44 @@ export default function App() {
   };
 
   const like = async (postId) => {
-    if (!session) {
-      setAuthMode('signin');
-      setAuthOpen(true);
-      notify('Please sign in to like a post.');
+  if (!session) {
+    setAuthMode('signin');
+    setAuthOpen(true);
+    notify('Please sign in to like a post.');
+    return;
+  }
+
+  const alreadyLiked = likedPosts.includes(postId);
+
+  if (alreadyLiked) {
+    const { error } = await supabase
+      .from('likes')
+      .delete()
+      .eq('post_id', postId)
+      .eq('user_id', session.user.id);
+
+    if (error) {
+      notify(error.message);
       return;
     }
 
+    setLikedPosts(v => v.filter(id => id !== postId));
+    notify('Like removed.');
+  } else {
     const { error } = await supabase.from('likes').upsert(
       { post_id: postId, user_id: session.user.id },
       { onConflict: 'post_id,user_id' }
     );
 
-    if (error) notify(error.message);
-    else notify('Post liked.');
-  };
+    if (error) {
+      notify(error.message);
+      return;
+    }
+
+    setLikedPosts(v => [...new Set([...v, postId])]);
+    notify('Post liked.');
+  }
+};
 
   const addComment = async (e, postId) => {
     e.preventDefault();
