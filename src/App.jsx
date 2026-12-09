@@ -632,26 +632,121 @@ export default function App() {
           )}
 
           {page === 'Articles' && (
-            <>
-              <div className="page-heading">
-                <div><h1>Educational Finance Articles</h1><p>Topics that encourage financial literacy and better education decisions.</p></div>
-              </div>
+  <>
+    <div className="page-heading">
+      <div>
+        <h1>Educational Finance Articles</h1>
+        <p>
+          Research, policy updates, and insights on educational financing
+          and the future of higher education.
+        </p>
+      </div>
+    </div>
 
-              <div className="article-grid">
-                {starterArticles.map(([t, tag, desc]) => (
-                  <article className="article-card" key={t}>
-                    <div className="article-art"><BookOpen size={30}/></div>
-                    <div className="article-content">
-                      <span className="pill">{tag}</span>
-                      <h3>{t}</h3>
-                      <p>{desc}</p>
-                      <button className="text-btn" onClick={() => setArticle([t, desc])}>Read article →</button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </>
-          )}
+    <div className="article-grid">
+      {[
+        {
+          title: "Government Funding for Free Higher Education in the Philippines",
+          tag: "Philippine Higher Education",
+          date: "August 16, 2026",
+          author: "Department of Budget and Management",
+          desc: "The Department of Budget and Management released ₱9.753 billion to CHED to address funding deficiencies under the Free Higher Education Program involving 108 state universities and colleges. The funding covers obligations from three academic years and helps ease financial pressure on public universities.",
+          image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "University campus and students",
+          source: "https://www.dbm.gov.ph/index.php/management-2/4169-dbm-releases-p9-75-b-to-address-free-higher-education-funding-needs-of-108-sucs"
+        },
+        {
+          title: "How Universities Are Financed Around the World",
+          tag: "Institutional Financing",
+          date: "September 29, 2026",
+          author: "OECD",
+          desc: "The OECD's Education at a Glance 2026 report compares how higher education institutions are funded across countries. Public funding accounts for an average of 68% of tertiary education expenditure across OECD countries. The report highlights differences in public investment, tuition policies, private contributions, and research spending.",
+          image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "University library",
+          source: "https://www.oecd.org/en/publications/education-at-a-glance-2026_b4968bbc-en/full-report/how-is-tertiary-education-financed_0ea46018.html"
+        },
+        {
+          title: "Global Higher Education Trends: Access, Financing, and Technology",
+          tag: "Future Trends",
+          date: "May 12, 2026",
+          author: "UNESCO",
+          desc: "UNESCO's first Higher Education Global Trends Report examines developments across 146 countries. Global higher education enrollment reached 269 million students in 2024, although access remains unequal. The report explores financing, digital transformation, artificial intelligence, student mobility, and educational inclusion.",
+          image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "University students studying together",
+          source: "https://www.unesco.org/en/articles/number-students-higher-education-more-doubled-20-years-inequalities-remain"
+        },
+        {
+          title: "Digital Financial Management and Sustainability in Philippine Universities",
+          tag: "Financial Management",
+          date: "2025",
+          author: "Arlen Palomas",
+          desc: "This Philippine research study examines how financial technology adoption and strategic financial planning relate to fiscal sustainability in higher education institutions. It involved 40 Philippine institutions and highlights the potential role of digital tools in improving financial management and institutional resilience.",
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "Digital financial dashboard",
+          source: "https://scimatic.org/show_manuscript/5713"
+        },
+        {
+          title: "Funding Challenges in University Digital Transformation",
+          tag: "Digital Transformation",
+          date: "September 22, 2026",
+          author: "Jisc",
+          desc: "A 2026 assessment of 83 UK higher education providers identified funding and investment as major barriers to digital transformation. Staff capacity and time were also important challenges. Universities need sustainable budgets, skilled personnel, and coordinated planning to modernize their services.",
+          image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "Digital technology and laptop",
+          source: "https://www.jisc.ac.uk/news/all/funding-and-staff-capacity-biggest-barriers-to-digital-transformation-for-uk-universities-finds-new-jisc-report"
+        },
+        {
+          title: "Student Financial Assistance and Higher Education Participation",
+          tag: "Student Financial Aid",
+          date: "July 22, 2025",
+          author: "Krzysztof Czarnecki and Tomas Korpi",
+          desc: "This study examines student funding policies across 32 countries with high levels of higher education participation. It explores grants, student loans, and tuition fees. Its findings suggest that non-repayable student funding can become particularly important for further enrollment growth in countries where higher education participation is already widespread.",
+          image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+          imageAlt: "Financial documents and planning",
+          source: "https://link.springer.com/article/10.1007/s10734-025-01504-1"
+        }
+      ].map((article) => (
+        <article className="article-card" key={article.title}>
+          <div className="article-art">
+            <img
+              src={article.image}
+              alt={article.imageAlt}
+              style={{
+                width: "100%",
+                height: "180px",
+                objectFit: "cover",
+                display: "block"
+              }}
+            />
+          </div>
+
+          <div className="article-content">
+            <span className="pill">{article.tag}</span>
+            <h3>{article.title}</h3>
+            <small>{article.author} · {article.date}</small>
+            <p>{article.desc}</p>
+
+            <button
+              className="text-btn"
+              onClick={() => setArticle([article.title, article.desc])}
+            >
+              Read summary →
+            </button>
+
+            <a
+              className="text-btn"
+              href={article.source}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Original source ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </>
+)}
 
           {page === 'Case Studies' && (
             <>
