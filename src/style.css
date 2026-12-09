@@ -274,3 +274,347 @@ body {
     font-size: 15px;
   }
 }
+
+/* ==========================================
+   EDUFINANCE HUB - COMPLETE DESIGN POLISH
+   ========================================== */
+
+/* Overall website background */
+:root {
+  color: #243449;
+  background: #f3f6fa;
+}
+
+body {
+  background: #f3f6fa;
+  color: #243449;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Header */
+.topbar {
+  height: 76px;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 3px 15px rgba(24,54,95,0.05);
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#173b70,#356eb3);
+  box-shadow: 0 4px 10px rgba(23,59,112,0.2);
+}
+
+.brand b {
+  font-size: 19px;
+}
+
+/* Main layout */
+.layout {
+  padding-top: 30px;
+  padding-bottom: 40px;
+  gap: 28px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  border-radius: 16px;
+  padding: 16px 12px;
+  box-shadow: 0 5px 20px rgba(24,54,95,0.06);
+}
+
+.nav-item {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 13px;
+  border-radius: 10px;
+  margin: 4px 0;
+  transition: all 0.2s ease;
+}
+
+.nav-item.selected {
+  background: #eaf1fa;
+  color: #173b70;
+  font-weight: 800;
+  box-shadow: inset 4px 0 #2d65a7;
+}
+
+.nav-item:hover {
+  background: #f1f5fa;
+  color: #173b70;
+  transform: translateX(2px);
+}
+
+/* Main hero banner */
+.hero {
+  background: linear-gradient(120deg,#142f52 0%,#244f83 55%,#3974b4 100%);
+  border-radius: 20px;
+  padding: 38px;
+  box-shadow: 0 12px 28px rgba(24,54,95,0.16);
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-size: clamp(29px,4vw,39px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* Page headings */
+.page-heading {
+  padding: 10px 0 16px;
+  margin-bottom: 20px;
+}
+
+.page-heading h1 {
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  color: #18365f;
+}
+
+.page-heading p {
+  font-size: 15px;
+  color: #738196;
+}
+
+/* Section headings */
+.section-heading h2 {
+  font-size: 21px;
+  color: #18365f;
+  letter-spacing: -0.3px;
+}
+
+/* Statistics cards */
+.stats {
+  gap: 16px;
+}
+
+.stats > div {
+  border: 1px solid #e1e8f0;
+  border-radius: 15px;
+  padding: 21px;
+  box-shadow: 0 4px 15px rgba(24,54,95,0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(24,54,95,0.09);
+}
+
+.stats strong {
+  font-size: 29px;
+  color: #24568e;
+}
+
+.stats span {
+  font-size: 14px;
+}
+
+/* General content cards */
+.post,
+.article-card,
+.resource-card,
+.community-card,
+.topic-card,
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #e1e8f0;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(24,54,95,0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post:hover,
+.article-card:hover,
+.resource-card:hover,
+.community-card:hover,
+.topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 23px rgba(24,54,95,0.09);
+}
+
+/* Discussion cards */
+.post {
+  padding: 21px;
+  margin-bottom: 16px;
+}
+
+.post h3 {
+  font-size: 19px;
+  color: #203b5e;
+}
+
+.post-body {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* Article cards */
+.article-grid {
+  gap: 20px;
+}
+
+.article-card {
+  overflow: hidden;
+}
+
+.article-art {
+  height: 205px;
+  min-height: 205px;
+}
+
+.article-art img {
+  width: 100%;
+  height: 205px !important;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.article-card:hover .article-art img {
+  transform: scale(1.035);
+}
+
+.article-content {
+  padding: 22px;
+}
+
+.article-content h3 {
+  font-size: 20px;
+  line-height: 1.45;
+  color: #203b5e;
+}
+
+.article-content p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Future Trends */
+.topic-list {
+  gap: 16px;
+}
+
+.topic-card {
+  padding: 22px;
+  gap: 18px;
+}
+
+.topic-card > span {
+  background: #edf3fa;
+  border-radius: 12px;
+  min-width: 48px;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+}
+
+.topic-card h3 {
+  font-size: 18px;
+  color: #203b5e;
+}
+
+.topic-card p {
+  font-size: 15px;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(120deg,#214c81,#3470b4);
+  box-shadow: 0 4px 10px rgba(36,89,173,0.18);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgba(36,89,173,0.24);
+}
+
+/* Search and filters */
+.search-box {
+  border-radius: 12px;
+  padding: 15px 17px;
+  box-shadow: 0 3px 12px rgba(24,54,95,0.035);
+}
+
+.filters button {
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+/* Forms and modal */
+.modal {
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(15,23,42,0.2);
+  padding: 29px;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+  border-radius: 10px;
+  padding: 13px;
+}
+
+/* Profile */
+.profile-card {
+  padding: 30px;
+}
+
+/* Footer */
+footer {
+  background: #ffffff;
+  border-top: 1px solid #e1e8f0;
+  color: #738196;
+  font-size: 12px;
+  padding: 27px;
+}
+
+/* Mobile adjustments */
+@media(max-width:760px) {
+  .layout {
+    padding: 16px 14px 30px;
+  }
+
+  .hero {
+    padding: 25px;
+    border-radius: 15px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .article-content {
+    padding: 18px;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stats > div {
+    padding: 13px;
+  }
+
+  .post {
+    padding: 17px;
+  }
+}
