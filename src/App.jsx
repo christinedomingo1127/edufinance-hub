@@ -38,14 +38,25 @@ function PostCard({
       <p className="post-body">{p.body}</p>
 
            <div className="post-actions">
-        <button type="button" onClick={() => like(p.id)}>
-          <Heart size={16} /> Like
-        </button>
+  <button
+    type="button"
+    onClick={() => like(p.id)}
+    style={{
+      color: likedPosts?.includes(p.id) ? '#e11d48' : 'inherit'
+    }}
+  >
+    <Heart
+      size={16}
+      fill={likedPosts?.includes(p.id) ? '#e11d48' : 'none'}
+      color={likedPosts?.includes(p.id) ? '#e11d48' : 'currentColor'}
+    />
+    {likedPosts?.includes(p.id) ? 'Liked' : 'Like'}
+  </button>
 
-        <span>
-          <MessageCircle size={16} /> {(comments[p.id] || []).length} comments
-        </span>
-      </div>
+  <span>
+    <MessageCircle size={16} /> {(comments[p.id] || []).length} comments
+  </span>
+</div>
 
       <div className="comment-list">
         {(comments[p.id] || []).map(c => (
