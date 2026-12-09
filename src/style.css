@@ -1221,3 +1221,156 @@ footer {
   }
 }
 
+
+/* PREMIUM COMMUNITY DISCUSSIONS DESIGN */
+
+.discussion-heading {
+  background: #193653;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 22px;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(25, 54, 83, 0.10);
+}
+
+.discussion-heading h1 {
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.discussion-heading p {
+  color: #dce5ee;
+  font-size: 15px;
+  margin: 0;
+}
+
+.discussion-heading .btn.primary {
+  background: #ffffff;
+  color: #193653;
+  border: 1px solid #ffffff;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.discussion-heading .btn.primary:hover {
+  background: #e9edf2;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #d8e0e8;
+  border-radius: 11px;
+  padding: 14px 17px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px rgba(25, 54, 83, 0.035);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263648;
+  font-size: 15px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px 0 24px;
+}
+
+.filters button {
+  background: #ffffff;
+  color: #64748b;
+  border: 1px solid #dce2e8;
+  border-radius: 22px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.filters button.active {
+  background: #193653;
+  color: #ffffff;
+  border-color: #193653;
+}
+
+.filters button:hover {
+  border-color: #193653;
+  color: #193653;
+}
+
+.filters button.active:hover {
+  color: #ffffff;
+}
+
+.post {
+  background: #ffffff;
+  border: 1px solid #dfe5eb;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 19px;
+  box-shadow: 0 4px 14px rgba(25, 54, 83, 0.045);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(25, 54, 83, 0.085);
+}
+
+.post h3 {
+  color: #193653;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.post-body {
+  color: #536477;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.post .text-btn {
+  color: #193653;
+  font-weight: 700;
+}
+
+.empty {
+  background: #ffffff;
+  border: 1px dashed #cbd5df;
+  border-radius: 14px;
+  padding: 35px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 760px) {
+  .discussion-heading {
+    padding: 23px 19px;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .discussion-heading h1 {
+    font-size: 23px;
+  }
+
+  .post {
+    padding: 18px;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+}
