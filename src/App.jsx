@@ -41,6 +41,7 @@ function PostCard({
   <button type="button" onClick={() => like(p.id)}>
     <Heart size={16}/> Like
   </button>
+
   <span>
     <MessageCircle size={16}/> {(comments[p.id] || []).length} comments
   </span>
