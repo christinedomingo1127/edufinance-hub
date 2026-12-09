@@ -465,15 +465,41 @@ export default function App() {
 
   const Dashboard = () => (
     <>
-      <section className="hero">
-        <span className="eyebrow">WELCOME TO THE COMMUNITY</span>
-        <h1>Empowering Education Through Financial Knowledge.</h1>
-        <p>Discover insights, exchange ideas, and connect with students, educators, and finance professionals.</p>
-        <div className="hero-actions">
-          <button className="btn light" onClick={() => setPage('Discussions')}>Explore discussions</button>
-          <button className="btn outline" onClick={() => setPostOpen(true)}>＋ Create a post</button>
-        </div>
-      </section>
+      
+<section className="hero">
+  <div className="hero-content">
+    <span className="eyebrow">
+      EDUFINANCE HUB | KNOWLEDGE • COMMUNITY • FINANCE
+    </span>
+
+    <h1>
+      Building a Better Understanding of Educational Finance.
+    </h1>
+
+    <p>
+      Explore financial knowledge, exchange meaningful ideas, and
+      connect with students, educators, and finance professionals
+      working toward better educational opportunities.
+    </p>
+
+    <div className="hero-actions">
+      <button
+        className="btn light"
+        onClick={() => setPage('Discussions')}
+      >
+        Explore Discussions →
+      </button>
+
+      <button
+        className="btn outline"
+        onClick={() => setPostOpen(true)}
+      >
+        + Start a Discussion
+      </button>
+    </div>
+  </div>
+</section>
+
 
       <div className="stats">
         <div><strong>{posts.length}</strong><span>Community posts</span></div>
