@@ -89,3 +89,188 @@
     padding: 18px;
   }
 }
+
+/* =================================
+   GLOBAL TEXT SIZE IMPROVEMENTS
+   ================================= */
+
+/* Main website text */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Main navigation */
+.nav-item {
+  font-size: 17px;
+}
+
+/* Website branding */
+.brand b {
+  font-size: 19px;
+}
+
+.brand small {
+  font-size: 12px;
+}
+
+/* Main headings */
+.hero h1 {
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.page-heading h1 {
+  font-size: 27px;
+}
+
+.page-heading p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.section-heading h2 {
+  font-size: 22px;
+}
+
+/* Discussion posts */
+.post-author b {
+  font-size: 15px;
+}
+
+.post-author small {
+  font-size: 13px;
+}
+
+.post h3 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.post-body {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.post-actions button,
+.post-actions span {
+  font-size: 14px;
+}
+
+.comment {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Articles */
+.article-content h3 {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.article-content p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.article-content small {
+  font-size: 13px;
+}
+
+/* Future Trends */
+.topic-card h3 {
+  font-size: 18px;
+}
+
+.topic-card p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Resources and community cards */
+.community-card b,
+.resource-card h3 {
+  font-size: 16px;
+}
+
+.community-card p,
+.resource-card p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Buttons and labels */
+.btn,
+.text-btn,
+.account-btn {
+  font-size: 14px;
+}
+
+.pill {
+  font-size: 12px;
+}
+
+.side-label {
+  font-size: 12px;
+}
+
+/* Forms and inputs */
+.modal label {
+  font-size: 14px;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+  font-size: 15px;
+}
+
+.comment-form input,
+.search-box input {
+  font-size: 15px;
+}
+
+/* Dashboard statistics */
+.stats strong {
+  font-size: 27px;
+}
+
+.stats span {
+  font-size: 13px;
+}
+
+/* Profile and article details */
+.profile-card h2 {
+  font-size: 21px;
+}
+
+.profile-card p {
+  font-size: 14px;
+}
+
+.article-detail {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Mobile readability */
+@media (max-width: 760px) {
+  .nav-item {
+    font-size: 16px;
+    padding: 15px 13px;
+  }
+
+  .page-heading h1 {
+    font-size: 23px;
+  }
+
+  .post-body,
+  .article-content p,
+  .topic-card p {
+    font-size: 15px;
+  }
+}
