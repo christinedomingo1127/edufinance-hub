@@ -1461,3 +1461,23 @@ footer {
     font-size: 18px;
   }
 }
+
+/* ARTICLE TITLE HIGHLIGHT */
+
+.article-content h3 {
+  background: #f1f4f7;
+  border-left: 4px solid #193653;
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: #193653;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+
+.article-content .pill {
+  background: #e8eef5;
+  color: #193653;
+  font-weight: 800;
+}
