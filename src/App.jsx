@@ -656,12 +656,12 @@ export default function App() {
           source: "https://www.dbm.gov.ph/index.php/management-2/4169-dbm-releases-p9-75-b-to-address-free-higher-education-funding-needs-of-108-sucs"
         },
         {
-          image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=80",
+         title: "How Universities Are Financed Around the World",
           tag: "Institutional Financing",
           date: "September 29, 2026",
           author: "OECD",
           desc: "The OECD's Education at a Glance 2026 report compares how higher education institutions are funded across countries. Public funding accounts for an average of 68% of tertiary education expenditure across OECD countries. The report highlights differences in public investment, tuition policies, private contributions, and research spending.",
-          image: "https://images.unsplash.com/photo-1741699427799-3fbb70fce948?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=80",
           imageAlt: "University library",
           source: "https://www.oecd.org/en/publications/education-at-a-glance-2026_b4968bbc-en/full-report/how-is-tertiary-education-financed_0ea46018.html"
         },
