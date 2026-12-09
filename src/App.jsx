@@ -946,37 +946,209 @@ export default function App() {
             </>
           )}
 
+          
           {page === 'Resources' && (
             <>
               <div className="page-heading">
-                <div><h1>Educational Finance Resources</h1><p>Helpful topics and learning activities for the community.</p></div>
+                <div>
+                  <h1>Educational Finance Resources</h1>
+                  <p>
+                    Explore Philippine education policies, legal foundations,
+                    government funding programs, and financial literacy resources.
+                  </p>
+                </div>
               </div>
 
               <div className="resource-card">
-                {[
-                  ['Personal budgeting','List income, identify expenses, and create a realistic budget.'],
-                  ['Scholarship preparation','Explore eligibility, application requirements, and deadlines.'],
-                  ['Financial literacy','Understand saving, spending, borrowing, and responsible money management.'],
-                  ['Education funding research','Investigate funding models, grants, and education policies.']
-                ].map(x => <div key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></div>)}
-              </div>
-            </>
-          )}
+                <h2>Scholarships and Student Financial Assistance</h2>
+                <p>
+                  Learn about government programs that help students finance
+                  their education.
+                </p>
+                <ul>
+                  <li>
+                    <a href="https://unifast.gov.ph/" target="_blank" rel="noreferrer">
+                      Unified Student Financial Assistance System for Tertiary Education (UniFAST)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://ched.gov.ph/" target="_blank" rel="noreferrer">
+                      Commission on Higher Education (CHED)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.tesda.gov.ph/" target="_blank" rel="noreferrer">
+                      Technical Education and Skills Development Authority (TESDA)
+                    </a>
+                  </li>
+                </ul>
 
-          {page === 'About Us' && (
-            <>
-              <section className="hero">
-                <h1>Knowledge connects us.</h1>
-                <p>EduFinance Hub is a community platform designed to encourage ongoing conversations about educational finance.</p>
-              </section>
+                <h2>Government Funding and Budget Reports</h2>
+                <p>
+                  Understand how public funds are allocated, monitored,
+                  and used to support educational institutions.
+                </p>
+                <ul>
+                  <li>
+                    <a href="https://www.dbm.gov.ph/" target="_blank" rel="noreferrer">
+                      Department of Budget and Management (DBM)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://up.edu.ph/philippine-transparency-seal/" target="_blank" rel="noreferrer">
+                      University of the Philippines Transparency Seal
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.coa.gov.ph/" target="_blank" rel="noreferrer">
+                      Commission on Audit (COA)
+                    </a>
+                  </li>
+                </ul>
 
-              <div className="resource-card">
-                <h3>Our Mission</h3>
-                <p>To provide a space where students, educators, and finance professionals can exchange knowledge, share articles, discuss financial challenges, and explore future trends in educational finance.</p>
-                <h3>Our Vision</h3>
-                <p>A community where financial knowledge supports informed decisions and contributes to accessible, sustainable education.</p>
-                <h3>Our Community</h3>
-                <p>Students sharing experiences · Educators contributing insights · Finance professionals discussing financial strategies and trends.</p>
+                <h2>Financial Literacy and Budgeting</h2>
+                <p>
+                  Develop practical financial management skills for students,
+                  educators, and educational institutions.
+                </p>
+                <ul>
+                  <li>Personal budgeting and expense tracking</li>
+                  <li>Saving and planning for educational expenses</li>
+                  <li>Understanding scholarships, grants, and student assistance</li>
+                  <li>Responsible borrowing and financial decision-making</li>
+                  <li>Financial planning and resource allocation in schools</li>
+                </ul>
+
+                <h2>Legal Bases of Educational Finance in the Philippines</h2>
+                <p>
+                  The following laws and constitutional provisions establish
+                  the legal foundations for educational access, public funding,
+                  student assistance, institutional governance, and financial
+                  accountability.
+                </p>
+
+                <h3>1. 1987 Philippine Constitution – Article XIV</h3>
+                <p>
+                  Establishes the State's responsibility to protect and promote
+                  the right of every Filipino to quality education. It also
+                  provides the constitutional foundation for public support
+                  of education, scholarships, and educational institutions.
+                </p>
+                <a href="https://officialgazette.gov.ph/constitutions/1987-constitution/"
+                  target="_blank" rel="noreferrer">
+                  Read the 1987 Philippine Constitution
+                </a>
+
+                <h3>2. Republic Act No. 7722 – Higher Education Act of 1994</h3>
+                <p>
+                  Created the Commission on Higher Education (CHED), which
+                  develops policies, plans, and programs for higher education
+                  and exercises oversight responsibilities under the law.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra1994/ra_7722_1994.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 7722
+                </a>
+
+                <h3>3. Republic Act No. 8292 – Higher Education Modernization Act of 1997</h3>
+                <p>
+                  Establishes governance and financial management provisions
+                  for chartered state universities and colleges, including
+                  powers of governing boards concerning institutional funds,
+                  income, and development. Important: Section 13 expressly
+                  excludes the UP System's charter from the Act, except for
+                  the provision on Board chairmanship.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra1997/ra_8292_1997.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 8292
+                </a>
+
+                <h3>4. Republic Act No. 10687 – UniFAST Act of 2015</h3>
+                <p>
+                  Establishes a comprehensive and unified system of student
+                  financial assistance, including scholarships, grants-in-aid,
+                  and student loans. It also provides for financial management,
+                  accounting, and accountability of student assistance funds.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra2015/ra_10687_2015.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 10687
+                </a>
+
+                <h3>5. Republic Act No. 10931 – Universal Access to Quality Tertiary Education Act</h3>
+                <p>
+                  Provides free tuition and other school fees for eligible
+                  students in state universities and colleges (SUCs), local
+                  universities and colleges (LUCs), and state-run technical-vocational
+                  institutions. It also establishes the Tertiary Education
+                  Subsidy and student loan program.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra2017/ra_10931_2017.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 10931
+                </a>
+
+                <h3>6. Republic Act No. 11396 – SUC Land Use Development and Infrastructure Plan Act</h3>
+                <p>
+                  Requires state universities and colleges to prepare and
+                  implement long-term land-use and infrastructure plans.
+                  These plans include financial planning, funding sources,
+                  income, loans, and other financing arrangements for
+                  institutional development.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra2019/ra_11396_2019.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 11396
+                </a>
+
+                <h3>7. Republic Act No. 12325 – 2026 Amendment to the Universal Access to Quality Tertiary Education Act</h3>
+                <p>
+                  Amends RA 10931 to enhance tertiary education assistance,
+                  including changes to the Tertiary Education Subsidy,
+                  prioritization of economically disadvantaged learners,
+                  and reporting requirements for program implementation
+                  and budget utilization.
+                </p>
+                <a href="https://lawphil.net/statutes/repacts/ra2026/ra_12325_2026.html"
+                  target="_blank" rel="noreferrer">
+                  Read Republic Act No. 12325
+                </a>
+
+                <h2>Research and Official Publications</h2>
+                <p>
+                  Use these sources when preparing educational finance
+                  research, case studies, and policy analysis.
+                </p>
+                <ul>
+                  <li>
+                    <a href="https://lawphil.net/" target="_blank" rel="noreferrer">
+                      Lawphil – Philippine Laws and Jurisprudence
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://officialgazette.gov.ph/" target="_blank" rel="noreferrer">
+                      Official Gazette of the Republic of the Philippines
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.dbm.gov.ph/" target="_blank" rel="noreferrer">
+                      Government Budget Documents
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://www.coa.gov.ph/" target="_blank" rel="noreferrer">
+                      Government Audit Reports
+                    </a>
+                  </li>
+                </ul>
+
+                <p>
+                  <strong>Academic reminder:</strong> Always consult the
+                  complete law, its amendments, and applicable implementing
+                  rules and regulations when preparing research or making
+                  legal interpretations.
+                </p>
               </div>
             </>
           )}
