@@ -776,7 +776,7 @@ export default function App() {
 
           {page === 'Case Studies' && (
             <>
-              <div className="page-heading">
+              <div className="page-heading discussion-heading">
                 <div>
                   <h1>Case Study: University of the Philippines</h1>
                   <p>An analysis of public funding, student access, and financial management in Philippine higher education.</p>
