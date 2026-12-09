@@ -962,3 +962,138 @@ footer {
     width: 100%;
   }
 }
+
+/* DASHBOARD STATISTICS AND DISCUSSIONS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.stats > div {
+  background: #ffffff;
+  border: 1px solid #e1e6eb;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(25,54,83,0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(25,54,83,0.09);
+}
+
+.stats strong {
+  display: block;
+  color: #193653;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.stats span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Latest Discussions heading */
+.section-heading {
+  margin: 30px 0 17px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #e1e6eb;
+}
+
+.section-heading h2 {
+  color: #193653;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.section-heading .text-btn {
+  color: #193653;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Discussion cards */
+.post {
+  background: #ffffff;
+  border: 1px solid #e1e6eb;
+  border-radius: 14px;
+  padding: 21px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(25,54,83,0.035);
+  transition: box-shadow 0.2s ease;
+}
+
+.post:hover {
+  box-shadow: 0 7px 19px rgba(25,54,83,0.075);
+}
+
+.post h3 {
+  color: #193653;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.post-body {
+  color: #536477;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Community cards */
+.community-grid {
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.community-card {
+  background: #ffffff;
+  border: 1px solid #e1e6eb;
+  border-radius: 14px;
+  padding: 21px;
+  box-shadow: 0 3px 12px rgba(25,54,83,0.035);
+}
+
+.community-card span {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.community-card b {
+  color: #193653;
+  font-size: 16px;
+}
+
+.community-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  .stats {
+    gap: 9px;
+  }
+
+  .stats > div {
+    padding: 14px 10px;
+  }
+
+  .stats strong {
+    font-size: 23px;
+  }
+
+  .stats span {
+    font-size: 12px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+}
