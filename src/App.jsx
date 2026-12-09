@@ -651,7 +651,7 @@ export default function App() {
           date: "August 16, 2026",
           author: "Department of Budget and Management",
           desc: "The Department of Budget and Management released ₱9.753 billion to CHED to address funding deficiencies under the Free Higher Education Program involving 108 state universities and colleges. The funding covers obligations from three academic years and helps ease financial pressure on public universities.",
-          image: "https://images.unsplash.com/photo-1741699427799-3fbb70fce948?auto=format&fit=crop&fm=jpg&q=80&w=1200",",
+          image: "https://images.unsplash.com/photo-1741699427799-3fbb70fce948?auto=format&fit=crop&fm=jpg&q=80&w=1200",
           imageAlt: "University campus and students",
           source: "https://www.dbm.gov.ph/index.php/management-2/4169-dbm-releases-p9-75-b-to-address-free-higher-education-funding-needs-of-108-sucs"
         },
