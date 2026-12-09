@@ -656,7 +656,7 @@ export default function App() {
           source: "https://www.dbm.gov.ph/index.php/management-2/4169-dbm-releases-p9-75-b-to-address-free-higher-education-funding-needs-of-108-sucs"
         },
         {
-          title: "How Universities Are Financed Around the World",
+          image: "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=80",
           tag: "Institutional Financing",
           date: "September 29, 2026",
           author: "OECD",
