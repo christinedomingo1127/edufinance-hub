@@ -618,3 +618,233 @@ footer {
     padding: 17px;
   }
 }
+
+/* =========================================
+   EDUFINANCE HUB - UNIFIED DESIGN THEME
+   Navy Blue | White | Light Gray
+   ========================================= */
+
+:root {
+  --navy: #193653;
+  --navy-hover: #284b70;
+  --white: #ffffff;
+  --page-bg: #f3f5f7;
+  --border: #e1e6eb;
+  --text-main: #263648;
+  --text-muted: #64748b;
+}
+
+/* Global appearance */
+body {
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Header */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(25,54,83,0.04);
+}
+
+.brand-mark {
+  background: var(--navy);
+}
+
+.brand b,
+.brand b span {
+  color: var(--navy);
+}
+
+/* Main layout */
+.layout {
+  gap: 26px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(25,54,83,0.04);
+}
+
+.side-label {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.nav-item {
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 13px;
+  border-radius: 9px;
+}
+
+.nav-item.selected {
+  background: #e9edf2;
+  color: var(--navy);
+  font-weight: 800;
+  box-shadow: inset 3px 0 var(--navy);
+}
+
+.nav-item:hover {
+  background: #f1f3f5;
+  color: var(--navy);
+}
+
+/* Main content */
+.content {
+  color: var(--text-main);
+}
+
+/* Hero banner */
+.hero {
+  background: var(--navy);
+  border-radius: 15px;
+  padding: 34px;
+  box-shadow: 0 6px 18px rgba(25,54,83,0.10);
+}
+
+.eyebrow,
+.hero p {
+  color: #e0e7ef;
+}
+
+/* Headings */
+.page-heading h1,
+.section-heading h2 {
+  color: var(--navy);
+}
+
+.page-heading p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* Content cards */
+.post,
+.article-card,
+.resource-card,
+.community-card,
+.topic-card,
+.profile-card,
+.stats > div {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(25,54,83,0.035);
+}
+
+/* Card titles */
+.post h3,
+.article-content h3,
+.topic-card h3,
+.resource-card h3 {
+  color: var(--navy);
+}
+
+/* Descriptions */
+.post-body,
+.article-content p,
+.topic-card p,
+.resource-card p,
+.community-card p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Statistics */
+.stats strong {
+  color: var(--navy);
+}
+
+/* Buttons */
+.btn.primary {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn.primary:hover {
+  background: var(--navy-hover);
+}
+
+.btn.light {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.text-btn {
+  color: var(--navy);
+}
+
+/* Article images */
+.article-art {
+  background: #e9edf2;
+}
+
+/* Search and filters */
+.search-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.filters button {
+  background: var(--white);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.filters button.active {
+  background: #e9edf2;
+  color: var(--navy);
+  border-color: #cbd5df;
+}
+
+/* Forms */
+.modal {
+  background: var(--white);
+}
+
+.modal h2 {
+  color: var(--navy);
+}
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  border-color: var(--navy);
+}
+
+/* Sidebar note */
+.sidebar-note {
+  background: #f1f3f5;
+  color: var(--navy);
+}
+
+.sidebar-note p {
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .hero {
+    background: var(--navy);
+    padding: 24px;
+  }
+
+  .sidebar {
+    background: var(--white);
+  }
+}
