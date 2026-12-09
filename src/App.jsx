@@ -1048,28 +1048,166 @@ export default function App() {
           )}
 
           {page === 'Future Trends' && (
-            <>
-              <div className="page-heading">
-                <div><h1>Future Trends in Educational Finance</h1><p>Topics for community exploration and discussion.</p></div>
-              </div>
+  <>
+    <div className="page-heading">
+      <div>
+        <h1>Future Trends in Educational Finance</h1>
+        <p>
+          Exploring emerging developments, financial challenges,
+          and opportunities shaping higher education.
+        </p>
+      </div>
+    </div>
 
-              <div className="topic-list">
-                {[
-                  ['🤖','Artificial Intelligence in Financial Management','How might AI support budgeting, financial planning, and education administration?'],
-                  ['💳','Digital Payments in Education','Explore digital payment systems for tuition and school expenses.'],
-                  ['🌱','Sustainable Education Funding','Discuss long-term funding models and responsible resource management.'],
-                  ['🌍','Equal Access to Educational Opportunities','Consider ways to make education financially accessible to more learners.']
-                ].map(x => (
-                  <div className="topic-card" key={x[1]}>
-                    <span>{x[0]}</span><div><h3>{x[1]}</h3><p>{x[2]}</p></div>
-                  </div>
-                ))}
-              </div>
+    <div style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+      gap: "22px",
+      marginTop: "24px"
+    }}>
+      {[
+        {
+          title: "Artificial Intelligence and Digital Transformation",
+          tag: "Technology and Innovation",
+          desc: "Artificial intelligence and digital systems may transform university budgeting, financial planning, student services, and administrative operations. Institutions will need to consider technology costs, staff training, cybersecurity, and responsible AI use.",
+          question: "How should universities invest in AI while maintaining financial accountability?",
+          image: "https://images.unsplash.com/photo-1753613648137-602c669cbe07?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          alt: "Laptop displaying data analysis"
+        },
+        {
+          title: "Digital Payments and Financial Services",
+          tag: "Digital Finance",
+          desc: "Digital payment platforms, online tuition portals, and electronic financial services are changing how students and universities manage transactions. Convenience must be balanced with data privacy, security, and access for students with limited connectivity.",
+          question: "Can digital payment systems make university transactions more accessible and efficient?",
+          image: "https://images.unsplash.com/photo-1758270704464-f980b03b9633?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          alt: "University students using smartphones"
+        },
+        {
+          title: "Sustainable University Financing",
+          tag: "Financial Sustainability",
+          desc: "Universities are exploring ways to maintain stable funding while investing in energy-efficient buildings, renewable energy, and sustainable campus facilities. Long-term planning can help institutions manage operating expenses and environmental risks.",
+          question: "How can universities balance sustainability investments with limited budgets?",
+          image: "https://images.unsplash.com/photo-1788591462308-8b546246a2de?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          alt: "University buildings with solar panels"
+        },
+        {
+          title: "Equal Access to Educational Opportunities",
+          tag: "Student Financial Assistance",
+          desc: "Scholarships, grants, tuition assistance, and student support programs remain important tools for improving access to higher education. Institutions need transparent financial assistance policies that reach students who need support.",
+          question: "How can financial assistance programs reach more disadvantaged students?",
+          image: "https://images.unsplash.com/photo-1758270704524-596810e891b5?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          alt: "University students attending a lecture"
+        },
+        {
+          title: "University-Industry Partnerships",
+          tag: "Research and Development",
+          desc: "Collaboration between universities, businesses, and research organizations can create opportunities for research funding, specialized training, scholarships, and innovation. Partnerships also require clear agreements and accountability.",
+          question: "How can partnerships help universities develop new funding opportunities?",
+          image: "https://images.unsplash.com/photo-1569653402334-2e98fbaa80ee?auto=format&fit=crop&fm=jpg&q=80&w=1200",
+          alt: "University computer and engineering laboratory"
+        }
+      ].map((trend) => (
+        <article
+          key={trend.title}
+          style={{
+            background: "#ffffff",
+            border: "1px solid #e5e7eb",
+            borderRadius: "14px",
+            overflow: "hidden",
+            boxShadow: "0 3px 12px rgba(16,24,40,0.05)"
+          }}
+        >
+          <img
+            src={trend.image}
+            alt={trend.alt}
+            style={{
+              display: "block",
+              width: "100%",
+              height: "190px",
+              objectFit: "cover"
+            }}
+          />
 
-              <button className="btn primary" onClick={() => setPage('Discussions')}>Discuss these trends</button>
-            </>
-          )}
+          <div style={{ padding: "22px" }}>
+            <span style={{
+              fontSize: "12px",
+              color: "#687487",
+              fontWeight: "600",
+              letterSpacing: "0.04em"
+            }}>
+              {trend.tag}
+            </span>
 
+            <h3 style={{
+              fontSize: "20px",
+              lineHeight: "1.4",
+              color: "#263548",
+              margin: "12px 0"
+            }}>
+              {trend.title}
+            </h3>
+
+            <p style={{
+              fontSize: "15px",
+              lineHeight: "1.8",
+              color: "#596579"
+            }}>
+              {trend.desc}
+            </p>
+
+            <div style={{
+              borderTop: "1px solid #e5e7eb",
+              marginTop: "18px",
+              paddingTop: "15px"
+            }}>
+              <p style={{
+                fontSize: "14px",
+                lineHeight: "1.7",
+                color: "#40536b",
+                margin: 0
+              }}>
+                <strong>Question to explore:</strong> {trend.question}
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div style={{
+      background: "#f5f6f8",
+      border: "1px solid #e5e7eb",
+      borderRadius: "14px",
+      padding: "24px",
+      marginTop: "28px"
+    }}>
+      <h2 style={{
+        fontSize: "21px",
+        color: "#263548",
+        marginTop: 0
+      }}>
+        Join the Conversation
+      </h2>
+
+      <p style={{
+        fontSize: "15px",
+        lineHeight: "1.8",
+        color: "#596579"
+      }}>
+        How should Philippine universities prepare their budgets
+        for emerging technologies while keeping higher education
+        affordable and accessible?
+      </p>
+
+      <button
+        className="btn primary"
+        onClick={() => setPage('Discussions')}
+      >
+        Discuss These Trends
+      </button>
+    </div>
+  </>
+)}
           
           {page === 'Resources' && (
             <>
