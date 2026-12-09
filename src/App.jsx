@@ -28,13 +28,13 @@ function PostCard({
       <div className="post-author">
         <div className="avatar">{author.slice(0, 1).toUpperCase()}</div>
         <div>
-          <b>{author}</b>
+          <b className="post-author-name">{author}</b>
           <small>{p.category} · {new Date(p.created_at).toLocaleDateString()}</small>
         </div>
         <span className="pill">{p.category}</span>
       </div>
 
-      <h3>{p.title}</h3>
+      <div className="discussion-topic">   <span className="topic-label">DISCUSSION TOPIC</span>   <h3>{p.title}</h3> </div>
       <p className="post-body">{p.body}</p>
 
                  <div className="post-actions">
