@@ -37,20 +37,15 @@ function PostCard({
       <h3>{p.title}</h3>
       <p className="post-body">{p.body}</p>
 
-     <div className="post-actions">
-  <button type="button" onClick={() => like(p.id)}>
-    <Heart size={16}/> Like
-  </button>
+           <div className="post-actions">
+        <button type="button" onClick={() => like(p.id)}>
+          <Heart size={16} /> Like
+        </button>
 
-  <span>
-    <MessageCircle size={16}/> {(comments[p.id] || []).length} comments
-  </span>
-</div>
-
-  <span>
-    <MessageCircle size={16}/> {(comments[p.id] || []).length} comments
-  </span>
-</div>
+        <span>
+          <MessageCircle size={16} /> {(comments[p.id] || []).length} comments
+        </span>
+      </div>
 
       <div className="comment-list">
         {(comments[p.id] || []).map(c => (
