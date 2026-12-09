@@ -19,7 +19,7 @@ const starterArticles = [
 // This prevents comment inputs from losing focus while typing.
 function PostCard({
   p, comments, commentDrafts, setCommentDrafts,
-  like, addComment, guestMode, session
+  like, addComment, guestMode, session, likedPosts
 }) {
   const author = p.guest_name || p.profiles?.full_name || 'Community member';
 
