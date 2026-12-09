@@ -1154,51 +1154,23 @@ export default function App() {
             }}
           />
 
-          <div style={{ padding: "22px" }}>
-            <span style={{
-              fontSize: "12px",
-              color: "#687487",
-              fontWeight: "600",
-              letterSpacing: "0.04em"
-            }}>
-              {trend.tag}
-            </span>
+          
+<div className="trend-content">
+  <span className="trend-tag">{trend.tag}</span>
 
-            <h3 style={{
-              fontSize: "20px",
-              lineHeight: "1.4",
-              color: "#263548",
-              margin: "12px 0"
-            }}>
-              {trend.title}
-            </h3>
+  <div className="trend-title-panel">
+    <span className="trend-label">FUTURE TREND</span>
+    <h3>{trend.title}</h3>
+  </div>
 
-            <p style={{
-              fontSize: "15px",
-              lineHeight: "1.8",
-              color: "#596579"
-            }}>
-              {trend.desc}
-            </p>
+  <p className="trend-description">{trend.desc}</p>
 
-            <div style={{
-              borderTop: "1px solid #e5e7eb",
-              marginTop: "18px",
-              paddingTop: "15px"
-            }}>
-              <p style={{
-                fontSize: "14px",
-                lineHeight: "1.7",
-                color: "#40536b",
-                margin: 0
-              }}>
-                <strong>Question to explore:</strong> {trend.question}
-              </p>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
+  <div className="trend-question">
+    <strong>QUESTION TO EXPLORE</strong>
+    <p>{trend.question}</p>
+  </div>
+</div>
+
 
     <div style={{
       background: "#f5f6f8",
