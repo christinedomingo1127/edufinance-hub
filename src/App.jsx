@@ -77,6 +77,7 @@ export default function App() {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
+  const [likedPosts, setLikedPosts] = useState([]);
   const [page, setPage] = useState('Dashboard');
   const [filter, setFilter] = useState('All');
   const [search, setSearch] = useState('');
